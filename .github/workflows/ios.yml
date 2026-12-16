@@ -1,0 +1,32 @@
+name: iOS Simulator build
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  simulator:
+    runs-on: macos-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          submodules: true
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: android/myscoutee-frontend/.nvmrc
+          registry-url: https://npm.pkg.github.com
+          scope: '@fssrepository'
+      - name: Install pinned frontend dependencies
+        working-directory: android/myscoutee-frontend
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
+        run: npm ci --no-audit --no-fund
+      - name: Build the bundled app and run native and bridge checks
+        run: |
+          npm --prefix android/myscoutee-frontend run build:prod
+          ./ios/prepare.sh prod --reuse-frontend
+          ./ios/test.sh
