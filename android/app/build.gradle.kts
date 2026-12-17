@@ -76,9 +76,9 @@ android {
         applicationId = mobilePackage
         minSdk = 26
         targetSdk = 36
-        versionCode = 6
+        versionCode = 7
         buildConfigField("boolean", "HUAWEI_STORE", huawei.toString())
-        versionName = "1.5.1"
+        versionName = "1.5.2"
     }
 
     val providerDir = if (huawei) huaweiDir.resolve("src/main") else file("src/google")
