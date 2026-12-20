@@ -1,3 +1,4 @@
 [submodule "android/myscoutee-frontend"]
 	path = android/myscoutee-frontend
 	url = https://github.com/fssrepository/myscoutee-frontend.git
+	branch = master
